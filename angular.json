@@ -22,7 +22,12 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              "src/assets",
+              {
+                "glob": "Laivaluettelo.json",
+                "input": "src/app/JSON",
+                "output": "assets/JSON"
+              }
             ],
             "styles": [
               "@angular/material/prebuilt-themes/indigo-pink.css",
@@ -63,8 +68,7 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "angular-application-name:build",
-            "proxyConfig": "proxy.conf.json"
+            "browserTarget": "meriradionumerot-app:build"
           },
           "configurations": {
             "production": {

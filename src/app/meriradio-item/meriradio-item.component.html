@@ -17,7 +17,7 @@
 
   <section class="infotable">
     <h1>Meriradionumerot</h1>
-      <h3>Datan tuottaa Traficom. <br>Päivitys kerran päivässä.</h3>
+      <h3>Paikallinen kopio Traficomin laivaluettelosta. Tiedot päivittyvät, kun paikallinen tiedosto päivitetään.</h3>
   
   <!-- NOT IN USE
       <p *ng="let ship of AlusLista">{{ship.ShipName}}</p>
@@ -44,7 +44,7 @@
           <tbody>
           <tr>
            <!--  <td><li *ngFor="let x of boatInfo.value | paginate: {itemsPerPage: 30, currentPage: p[i]}">{{ x.ID }}</li></td> --> 
-              <td><li *ngFor="let x of listMeriradionumerot | filter: term | paginate: {itemsPerPage: 30, currentPage: p[i]}">{{ x.ShipName }} [ {{ x.MMSINumber }} ]</li></td>
+              <td><li *ngFor="let x of listMeriradionumerot | filter: term | paginate: {itemsPerPage: 30, currentPage: p[i]}">{{ x.ShipName }} [ {{ x.MMSINumber || 'MMSI puuttuu' }} ]</li></td>
               <td><li *ngFor="let x of listMeriradionumerot | filter: term | paginate: {itemsPerPage: 30, currentPage: p[i]}">{{ x.ShipCallSign }}</li></td>
   
           </tr>

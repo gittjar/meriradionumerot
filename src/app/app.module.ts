@@ -5,7 +5,6 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HttpClientModule } from '@angular/common/http';
 import { NavbarComponent } from './navbar/navbar.component';
-import { NumbersComponent } from './numbers/numbers.component';
 import { MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
@@ -31,7 +30,6 @@ import { LokikirjaComponent } from './lokikirja/lokikirja.component';
 
 import {NgxWebstorageModule} from 'ngx-webstorage';
 import { MainpageComponent } from './mainpage/mainpage.component';
-import { UniqueSatamapaikkaPipe } from './pipe.uniqueSatamapaikka'; // Adjust the path accordingly
 
 
 
@@ -45,7 +43,6 @@ import { UniqueSatamapaikkaPipe } from './pipe.uniqueSatamapaikka'; // Adjust th
   declarations: [
     AppComponent,
     NavbarComponent,
-    NumbersComponent,
     SignalflagsComponent,
     NumberflagsComponent,
     AlusrekisteriComponent,
@@ -54,8 +51,7 @@ import { UniqueSatamapaikkaPipe } from './pipe.uniqueSatamapaikka'; // Adjust th
     MeriradioItemComponent,
     AlusDetailsComponent,
     LokikirjaComponent,
-    MainpageComponent,
-    UniqueSatamapaikkaPipe
+    MainpageComponent
  
   ],
   imports: [

@@ -1,8 +1,6 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Component, OnInit } from '@angular/core';
 import { MeriradionumeroService } from '../meriradionumero.service';
 import { Meriradionumerot } from '../models/shipsignalnumber';
-import { Odata } from '../models/odata.model';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
@@ -10,9 +8,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   templateUrl: './meriradionumero.component.html',
   styleUrls: ['./meriradionumero.component.css']
 })
-export class MeriradionumeroComponent implements OnInit, OnDestroy {
+export class MeriradionumeroComponent implements OnInit {
 
-  subscription!: Subscription;
   listMeriradionumerot: Meriradionumerot[] = [];
 
   constructor(private hpservice: MeriradionumeroService, private _snackBar: MatSnackBar) {}
@@ -21,19 +18,16 @@ export class MeriradionumeroComponent implements OnInit, OnDestroy {
     this.getAllMeriradioList();
   }
 
-  ngOnDestroy(): void {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
-    }
-  }
-
   getAllMeriradioList() {
     this.hpservice.getMeriradioList().subscribe({
-      next: (data: Odata) => {
-        this.listMeriradionumerot = data.value;
-        this._snackBar.open('Sisältö ladattu Traficomista!', 'OK!', { duration: 3000, panelClass: ['green-snackbar'] });
+      next: (data: Meriradionumerot[]) => {
+        this.listMeriradionumerot = data;
+        this._snackBar.open('Paikallinen laivaluettelo ladattu!', 'OK!', { duration: 3000, panelClass: ['green-snackbar'] });
       },
-      complete: () => console.info('Get list complete')
+      error: (error: unknown) => {
+        console.error('Paikallisen laivaluettelon lataaminen epäonnistui.', error);
+        this._snackBar.open('Paikallisen laivaluettelon lataaminen epäonnistui.', 'OK!', { duration: 5000 });
+      }
     });
   }
 }
