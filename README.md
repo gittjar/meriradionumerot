@@ -14,7 +14,7 @@ Small WebApp for boat captains!
 
 ## Local ship radio list
 
-The ship radio list is loaded from `src/app/JSON/Laivaluettelo.json` and served
+The ship radio list is loaded from `src/assets/JSON/Laivaluettelo.json` and served
 as a static asset. It is not updated automatically. Replace it with a fresh
 Traficom download and convert it to JSON when the list needs updating.
 
