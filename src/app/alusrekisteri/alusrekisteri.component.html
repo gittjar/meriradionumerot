@@ -1,70 +1,165 @@
+<section class="registry-page">
+  <header class="registry-header">
+    <p class="registry-eyebrow">Traficomin alusrekisteri</p>
+    <h1>Alusrekisteri</h1>
+    <p class="registry-description">
+      Hae aluksia nimen, satamapaikan tai muun rekisteritiedon perusteella.
+      Aineisto ladataan sovelluksen paikallisesta rekisteristä.
+    </p>
+    <div class="registry-summary" aria-live="polite">
+      <strong>{{ filteredAlus.length }}</strong>
+      <span>{{ filteredAlus.length === 1 ? 'alus hakuehdoilla' : 'alusta hakuehdoilla' }}</span>
+      <span class="registry-summary__total">Aineistossa {{ alusList.length }} alusta</span>
+    </div>
+  </header>
 
-<section class="infotable">
-  <h1>Alusrekisteri</h1>
-  <h3>Datan tuottaa Traficom.<br>Päivitys kerran päivässä.</h3>
-  <section class="searchbar">
-    <input type="text" [(ngModel)]="term" class="searchTerm" placeholder="Kirjoita hakusana.." />
-    <button (click)="changeTermHamina()" class="btn btn-success">Hamina</button>
-    <button (click)="changeTermHelsinki()" class="btn btn-primary">Helsinki</button>
-    <button (click)="changeTermOulu()" class="btn btn-primary">Oulu</button>
-    <button (click)="changeTermPorvoo()" class="btn btn-success">Porvoo</button>
-    <button (click)="changeTermTurku()" class="btn btn-success">Turku</button>
+  <section class="registry-controls" aria-label="Aluslistan haku ja järjestäminen">
+    <div class="registry-search">
+      <label for="registry-search">Hae rekisteristä</label>
+      <input
+        id="registry-search"
+        class="searchTerm"
+        type="search"
+        [ngModel]="term"
+        (ngModelChange)="onSearchChange($event)"
+        placeholder="Esim. aluksen nimi tai satama"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="registry-control-group">
+      <span class="registry-control-label">Järjestä</span>
+      <div class="registry-chips" role="group" aria-label="Järjestä alukset">
+        <button
+          type="button"
+          class="registry-chip"
+          [class.registry-chip--active]="sortMode === 'name'"
+          [attr.aria-pressed]="sortMode === 'name'"
+          (click)="setSortMode('name')"
+        >Nimi A–Ö</button>
+        <button
+          type="button"
+          class="registry-chip"
+          [class.registry-chip--active]="sortMode === 'length-desc'"
+          [attr.aria-pressed]="sortMode === 'length-desc'"
+          (click)="setSortMode('length-desc')"
+        >Pisin ensin</button>
+        <button
+          type="button"
+          class="registry-chip"
+          [class.registry-chip--active]="sortMode === 'length-asc'"
+          [attr.aria-pressed]="sortMode === 'length-asc'"
+          (click)="setSortMode('length-asc')"
+        >Lyhin ensin</button>
+      </div>
+    </div>
+
+    <div class="registry-control-group">
+      <span class="registry-control-label">Pikavalinnat · satamapaikka</span>
+      <div class="registry-chips" role="group" aria-label="Rajaa satamapaikan mukaan">
+        <button
+          type="button"
+          class="registry-chip"
+          [class.registry-chip--active]="selectedPort === null"
+          [attr.aria-pressed]="selectedPort === null"
+          (click)="setPortFilter(null)"
+        >Kaikki</button>
+        <button
+          *ngFor="let port of quickPorts"
+          type="button"
+          class="registry-chip"
+          [class.registry-chip--active]="selectedPort === port"
+          [attr.aria-pressed]="selectedPort === port"
+          (click)="setPortFilter(port)"
+        >{{ port }}</button>
+      </div>
+    </div>
+
+    <div class="registry-control-group">
+      <span class="registry-control-label">Pikavalinnat · pituus</span>
+      <div class="registry-chips" role="group" aria-label="Rajaa aluksen pituuden mukaan">
+        <button
+          type="button"
+          class="registry-chip"
+          [class.registry-chip--active]="lengthFilter === 'all'"
+          [attr.aria-pressed]="lengthFilter === 'all'"
+          (click)="setLengthFilter('all')"
+        >Kaikki pituudet</button>
+        <button
+          type="button"
+          class="registry-chip"
+          [class.registry-chip--active]="lengthFilter === 'long'"
+          [attr.aria-pressed]="lengthFilter === 'long'"
+          (click)="setLengthFilter('long')"
+        >Yli 150 m</button>
+        <button
+          type="button"
+          class="registry-chip"
+          [class.registry-chip--active]="lengthFilter === 'short'"
+          [attr.aria-pressed]="lengthFilter === 'short'"
+          (click)="setLengthFilter('short')"
+        >Enintään 10 m</button>
+      </div>
+    </div>
+
+    <button
+      *ngIf="hasActiveFilters"
+      type="button"
+      class="registry-reset"
+      (click)="resetFilters()"
+    >Tyhjennä rajaukset</button>
   </section>
 
-  <mat-accordion>
-    <mat-expansion-panel hideToggle>
-      <mat-expansion-panel-header>
-        <mat-panel-title>
-          <button class="btn btn-secondary matnappi">yli 150m pitkät</button>
-        </mat-panel-title>
-        <mat-panel-description>
-          Listassa kaikki yli 150m pitkät alukset
-        </mat-panel-description>
-      </mat-expansion-panel-header>
-      <div *ngFor="let num of Aluslist">
-        <div *ngIf="num.Pituus !== null && num.Pituus > 150">Pituus {{num.Pituus}}m, Aluksen nimi: {{num.nimi}} - Kotisatama: {{num.aluksen_satamapaikka}}</div>
-      </div>
-    </mat-expansion-panel>
-  </mat-accordion>
+  <section class="registry-results" aria-label="Alusrekisterin hakutulokset">
+    <p *ngIf="isLoading" class="registry-message" role="status">Ladataan alusrekisteriä…</p>
+    <p *ngIf="loadError" class="registry-message registry-message--error" role="alert">
+      Alusrekisterin lataaminen epäonnistui. Päivitä sivu ja yritä uudelleen.
+    </p>
+    <p *ngIf="!isLoading && !loadError && filteredAlus.length === 0" class="registry-message">
+      Hakuehdoilla ei löytynyt aluksia. Kokeile toista hakua tai tyhjennä rajaukset.
+    </p>
 
-  <mat-accordion>
-    <mat-expansion-panel hideToggle>
-      <mat-expansion-panel-header>
-        <mat-panel-title>
-          <button class="btn btn-secondary matnappi">alle 10m pitkät</button>
-        </mat-panel-title>
-        <mat-panel-description>
-          Listassa kaikki alle 10m pitkät alukset
-        </mat-panel-description>
-      </mat-expansion-panel-header>
-      <div *ngFor="let num of Aluslist">
-        <div *ngIf="num.Pituus !== null && num.Pituus <= 10">Pituus {{num.Pituus}}m, Aluksen nimi: {{num.nimi}} - Kotisatama: {{num.aluksen_satamapaikka}}</div>
-      </div>
-    </mat-expansion-panel>
-  </mat-accordion>
+    <ul *ngIf="!isLoading && !loadError && filteredAlus.length > 0" class="registry-list">
+      <li
+        *ngFor="let alus of filteredAlus | paginate: { itemsPerPage: itemsPerPage, currentPage: page }; trackBy: trackByFn"
+        class="registry-list__item"
+      >
+        <a [routerLink]="['/alus-details/', alus.ID]" class="registry-vessel">
+          <div class="registry-vessel__identity">
+            <h2>{{ alus.nimi || 'Nimetön alus' }}</h2>
+            <p>{{ alus.aluksen_satamapaikka || 'Satamapaikka ei tiedossa' }}</p>
+          </div>
 
-  <table *ngFor="let id of [1]; let i = index;" class="table boats">
-    <thead>
-      <tr>
-        <th class="th1">Aluksen tiedot</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>
-          <li *ngFor="let x of Aluslist | filter: term | paginate: { itemsPerPage: 100, currentPage: p[i] }">
-            <span *ngIf="x.Rakennuspaikka" class="alustiedot">
-              Alus:
-              <a href="#" [routerLink]="['/alus-details/', x.ID]">
-                <b>{{x.nimi}}</b>
-              </a>
-              Rakennuspaikka: <b>{{x.Rakennuspaikka}}</b>
-              Rakennettu: <b>{{x.Rakennusvuosi}}</b> Satamapaikka: <b>{{x.aluksen_satamapaikka}}</b> Pituus: <b>{{x.Pituus}} m</b>
-            </span>
-          </li>
-        </td>
-      </tr>
-    </tbody>
-    <pagination-controls class="paginationcolor" (pageChange)="p[i] = $event"></pagination-controls>
-  </table>
+          <dl class="registry-vessel__details">
+            <div>
+              <dt>Pituus</dt>
+              <dd>{{ alus.Pituus !== null ? (alus.Pituus + ' m') : '—' }}</dd>
+            </div>
+            <div>
+              <dt>Rakennusvuosi</dt>
+              <dd>{{ alus.Rakennusvuosi || '—' }}</dd>
+            </div>
+            <div>
+              <dt>Rakennuspaikka</dt>
+              <dd>{{ alus.Rakennuspaikka || '—' }}</dd>
+            </div>
+          </dl>
+
+          <span class="registry-vessel__action">
+            Katso tiedot
+            <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <div *ngIf="filteredAlus.length > itemsPerPage && !isLoading && !loadError" class="registry-pagination">
+      <pagination-controls
+        class="paginationcolor"
+        (pageChange)="page = $event"
+        previousLabel="Edellinen"
+        nextLabel="Seuraava"
+      ></pagination-controls>
+    </div>
+  </section>
 </section>

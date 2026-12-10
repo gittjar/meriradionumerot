@@ -1,109 +1,314 @@
-.infotable {
-    margin-left: 1%;
-    margin-right: 1%;
-    
+.registry-page {
+  width: min(100% - 2rem, 1240px);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) 0;
 }
 
-li {
-    list-style-type: none;
+.registry-header {
+  margin-bottom: 1.5rem;
 }
 
-.alustiedot {
-    border-bottom: 1px solid rgb(112, 112, 112);
+.registry-eyebrow {
+  margin: 0 0 0.45rem;
+  color: var(--navy-500);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-/*
-li:nth-child(even) {background: #e5e5e5}
-li:nth-child(odd) {background: #d4d4d4}
-*/
-
-.boats{
-    width: 100%;
+.registry-header h1 {
+  margin: 0;
 }
 
-a { color: rgb(17, 65, 239);
-    text-decoration: none;
+.registry-description {
+  max-width: 720px;
+  margin: 0.7rem 0 1rem;
+  color: var(--text-muted);
 }
 
-a:hover {
-    color: rgb(14, 55, 203);
-    padding: 1px;
+.registry-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  color: var(--navy-700);
+  font-size: 0.9rem;
 }
 
-.searchbar {
-    display: flex;
-    flex-direction: row;
-    padding: 3px;
+.registry-summary strong {
+  color: var(--navy-900);
+  font-size: 1.15rem;
 }
 
-.searchTerm {
-    width: 220px;
-    height: 45px;
-    border-top: 1px rgb(17, 65, 239) solid;
-    border-bottom: 4px rgb(14, 55, 203) solid;
-    border-left: none;
-    border-right: none;
-    background-color: rgb(245, 246, 247);
-    font-weight: 700;
-    padding: 5px;  
-    margin-bottom: 3px;
+.registry-summary__total {
+  margin-left: 0.4rem;
+  color: var(--text-muted);
 }
 
-.searchTerm:hover{
-    background-color: rgb(238, 238, 238);
-    border-bottom: 4px rgb(14, 55, 203) solid;
-    border-top: 2px rgb(17, 65, 239) solid;
+.registry-controls {
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: 1.25rem;
+  padding: 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
 }
 
-.searchTerm:focus{
-    outline: none;
-    background-color: rgb(231, 232, 233);
-
+.registry-search {
+  display: grid;
+  gap: 0.4rem;
 }
 
-button { margin-left: 1%;}
+.registry-search label,
+.registry-control-label {
+  color: var(--navy-900);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
 
-.paginationcolor ::ng-deep .ngx-pagination .current {
-    background: rgb(49, 2, 152);
-    border-radius: 10px;
+.registry-search .searchTerm {
+  width: 100%;
+}
+
+.registry-control-group {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.registry-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.registry-chip {
+  min-height: 38px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #f7f9fb;
+  color: var(--navy-700);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.registry-chip:hover {
+  border-color: var(--navy-300);
+  background: var(--navy-100);
+}
+
+.registry-chip--active {
+  border-color: var(--navy-700);
+  background: var(--navy-700);
+  color: var(--white);
+}
+
+.registry-chip--active:hover {
+  border-color: var(--navy-900);
+  background: var(--navy-900);
+  color: var(--white);
+}
+
+.registry-reset {
+  justify-self: start;
+  padding: 0.2rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--navy-500);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.registry-results {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.registry-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.registry-list__item + .registry-list__item {
+  border-top: 1px solid #edf1f4;
+}
+
+.registry-vessel {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 1.5fr) auto;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1rem 1.2rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.registry-vessel:hover {
+  background: #f5f9fb;
+  color: inherit;
+}
+
+.registry-vessel__identity {
+  min-width: 0;
+}
+
+.registry-vessel__identity h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--navy-900);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.registry-vessel__identity p {
+  margin: 0.25rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.registry-vessel__details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.registry-vessel__details div {
+  min-width: 0;
+}
+
+.registry-vessel__details dt {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.registry-vessel__details dd {
+  margin: 0.12rem 0 0;
+  overflow-wrap: anywhere;
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.registry-vessel__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--navy-500);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.registry-vessel__action mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+.registry-message {
+  margin: 0;
+  padding: 2rem 1.25rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.registry-message--error {
+  color: #a33b37;
+}
+
+.registry-pagination {
+  display: flex;
+  min-height: 64px;
+  padding: 0.65rem 1rem;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--border);
+}
+
+.paginationcolor ::ng-deep .ngx-pagination {
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  .registry-vessel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.8rem;
   }
 
-
-  @media only screen and (max-width: 768px) {
-  
-    .boats, .searchTerm{
-        width: 100%;
-    }
-    .searchbar {
-        display: flex;
-        flex-direction: column;
-        padding: 3px;
-    }
-    button {
-        margin: 2px;
-    }
-    .matnappi {
-        width: 65px;
-        font-size: 0.5rem;
-
-    }
-    
+  .registry-vessel__details {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
-  @media only screen and (min-width: 769px) {
-    table{background: rgb(253, 247, 247);
-            border: 1px dashed black;
-            
-        }
-           
-    .th1, .th2, .th3{
-        background: rgb(49, 2, 152);
-        color: rgb(251, 251, 249);
-        height: 20px;
-       
-    
-    }
-    
-
+  .registry-vessel__action {
+    grid-column: 2;
+    grid-row: 1;
   }
-  
+}
+
+@media (max-width: 600px) {
+  .registry-page {
+    width: min(100% - 1.5rem, 1240px);
+    padding: 1.5rem 0 2rem;
+  }
+
+  .registry-controls {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .registry-chip {
+    min-height: 40px;
+    padding: 0.42rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .registry-vessel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+
+  .registry-vessel__details {
+    grid-column: auto;
+    grid-row: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem 1rem;
+  }
+
+  .registry-vessel__action {
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: start;
+  }
+
+  .registry-pagination {
+    padding: 0.5rem 0.2rem;
+  }
+
+  .paginationcolor ::ng-deep .ngx-pagination a,
+  .paginationcolor ::ng-deep .ngx-pagination button,
+  .paginationcolor ::ng-deep .ngx-pagination .current {
+    padding: 0.25rem 0.45rem;
+  }
+}
