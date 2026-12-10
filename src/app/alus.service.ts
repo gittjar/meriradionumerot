@@ -1,24 +1,37 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { map, shareReplay } from 'rxjs/operators';
 import { OdataAlus } from './models/odata.alus.model';
 import { Alus } from './models/alusrekisteri';
-import { TRAFICOM_API_BASE_URL } from './traficom-api.config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AlusService {
-
-  private readonly apiUrl = `${TRAFICOM_API_BASE_URL}/api/v13`;
+  private registry$: Observable<OdataAlus> | null = null;
 
   constructor(private http: HttpClient) {}
 
   getAlusList(): Observable<OdataAlus> {
-    return this.http.get<OdataAlus>(`${this.apiUrl}/Alusrekisteri`);
+    if (!this.registry$) {
+      this.registry$ = this.http
+        .get<OdataAlus>('/assets/JSON/Alusrekisteri.json')
+        .pipe(shareReplay(1));
+    }
+
+    return this.registry$;
   }
 
-  getAlusDetails(ID: number): Observable<Alus> {
-    return this.http.get<Alus>(`${this.apiUrl}/Alusrekisteri(${ID})`);
+  getAlusDetails(id: number): Observable<Alus> {
+    return this.getAlusList().pipe(
+      map(({ value }) => {
+        const alus = value.find(record => record.ID === id);
+        if (!alus) {
+          throw new Error(`Alusta ID:llä ${id} ei löydy paikallisesta rekisteristä.`);
+        }
+        return alus;
+      })
+    );
   }
 }

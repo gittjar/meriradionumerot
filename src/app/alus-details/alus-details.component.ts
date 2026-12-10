@@ -36,17 +36,11 @@ export class AlusDetailsComponent implements OnInit {
   getAlusDetails(ID: number): void {
     this.alusService.getAlusDetails(ID).subscribe(
       (data: Alus) => {
-        // Filter the data to show only records with more detailed information
-        if (data.Rakennusvuosi) {
-          this.alusdetails = data;
-          this.alus = data;
-        } else {
-          console.log('No detailed information available for this record.');
-        }
+        this.alusdetails = data;
+        this.alus = data;
       },
       (error: any) => {
-        console.log('http-error:');
-        console.log(error);
+        console.error('Aluksen tietojen haku paikallisesta rekisteristä epäonnistui.', error);
       }
     );
   }

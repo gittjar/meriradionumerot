@@ -26,12 +26,16 @@ export class AlusrekisteriComponent implements OnInit {
       next: (data: OdataAlus) => {
         if (data && data.value) {
           this.Aluslist = this.removeDuplicates(data.value);
-          this._snackBar.open('Sisältö ladattu Traficomista!', 'OK!', { duration: 3000, panelClass: ['green-snackbar'] });
+          this._snackBar.open('Alusrekisteri ladattu paikallisesta aineistosta.', 'OK!', { duration: 3000, panelClass: ['green-snackbar'] });
         } else {
-          console.error('Unexpected data format:', data);
+          console.error('Paikallisen alusrekisterin JSON-tiedoston rakenne ei ole kelvollinen:', data);
+          this._snackBar.open('Alusrekisterin tiedoston lukeminen epäonnistui.', 'Sulje', { duration: 5000 });
         }
       },
-      complete: () => console.info('Get list complete')
+      error: (error: unknown) => {
+        console.error('Paikallisen alusrekisterin lataaminen epäonnistui.', error);
+        this._snackBar.open('Alusrekisterin lataaminen epäonnistui.', 'Sulje', { duration: 5000 });
+      }
     });
   }
 
