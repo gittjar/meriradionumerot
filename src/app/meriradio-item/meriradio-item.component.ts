@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Meriradionumerot } from '../models/shipsignalnumber';
 
 @Component({
@@ -6,15 +6,9 @@ import { Meriradionumerot } from '../models/shipsignalnumber';
   templateUrl: './meriradio-item.component.html',
   styleUrls: ['./meriradio-item.component.css']
 })
-export class MeriradioItemComponent implements OnInit  {
+export class MeriradioItemComponent {
 
   @Input() listMeriradionumerot: Meriradionumerot[] = [];
-  p: number[] = [];
-  collection: any[] = [];
+  currentPage = 1;
   term = '';
-  searchTerm = '';
-
-  constructor() {}
-
-  ngOnInit(): void {}
 }

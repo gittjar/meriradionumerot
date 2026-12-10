@@ -1,47 +1,59 @@
 .main {
-margin: 1%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(1rem, 3vw, 2rem);
+    margin: 1%;
+}
+
+.majakkakartta,
+.majakkalista {
+    min-width: 0;
+}
+
+.majakkalista > section {
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 .searchTerm {
-    width: 220px;
+    width: min(100%, 420px);
     height: 45px;
-    border-top: 1px rgb(17, 65, 239) solid;
-    border-bottom: 4px rgb(14, 55, 203) solid;
-    border-left: none;
-    border-right: none;
-    background-color: rgb(245, 246, 247);
+    margin-bottom: 0.75rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.65rem;
+    background: #fff;
+    color: #172b3a;
+    font-weight: 600;
+}
+
+.searchTerm:focus {
+    border-color: #0e7490;
+    outline: 3px solid rgb(14 116 144 / 18%);
+}
+
+mat-table {
+    width: 100%;
+    min-width: 420px;
+    background: #fff;
+}
+
+mat-header-row {
+    background: #f1f5f9;
+}
+
+mat-header-cell {
+    color: #334155;
     font-weight: 700;
-    padding: 5px;
-    margin-bottom: 5px;
 }
 
-.searchTerm:hover{
-    background-color: rgb(238, 238, 238);
-    border-bottom: 4px rgb(14, 55, 203) dashed;
-    border-top: 2px rgb(17, 65, 239) solid;
+mat-row {
+    border-bottom-color: #e2e8f0;
 }
 
-.searchTerm:focus{
-    outline: none;
-    background-color: rgb(231, 232, 233);
-}
-
-
-
-
-
-
-
-/* Desktop CSS rules */ 
-@media only screen and (min-width: 769px) {
+@media (max-width: 900px) {
     .main {
-        display: flex;
-        flex-direction: row;   
+        grid-template-columns: minmax(0, 1fr);
     }
-    .majakkalista {
-        margin-left: 1%;
-    }
-
-
-    }
-
+}

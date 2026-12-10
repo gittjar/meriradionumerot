@@ -1,54 +1,58 @@
-<!-- Hero -->
 <section class="bc-hero">
   <div class="bc-hero__overlay"></div>
   <div class="bc-hero__content">
-    <span class="bc-hero__anchor">&#9875;</span>
-    <h1 class="bc-hero__title">Boatcaptain</h1>
-    <p class="bc-hero__subtitle">Hyödyllinen sovellus vesillä kulkijoille</p>
-    <a routerLink="/alusrekisteri" class="bc-hero__cta">Avaa Alusrekisteri</a>
+    <p class="bc-hero__eyebrow"><span aria-hidden="true"></span> Veneilijän tietopalvelu</p>
+    <h1 class="bc-hero__title">Tärkeät tiedot<br>vesille yhdessä paikassa.</h1>
+    <p class="bc-hero__subtitle">Hae alusten tietoja, tutustu merimerkkeihin ja pidä omaa lokikirjaa.</p>
+    <a routerLink="/meriradio" class="bc-hero__cta">
+      Avaa meriradionumerot <span aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 
-<!-- Feature cards -->
 <section class="bc-features">
-  <div class="bc-features__grid">
+  <header class="bc-features__header">
+    <p class="bc-eyebrow">Tutustu palveluihin</p>
+    <h2>Vesillä tarvittavat työkalut</h2>
+    <p>Valitse palvelu ja löydä tarvitsemasi tieto nopeasti.</p>
+  </header>
 
+  <div class="bc-features__grid">
     <a routerLink="/meriradio" class="bc-feat-card">
       <div class="bc-feat-card__icon"><mat-icon>radio</mat-icon></div>
       <h3 class="bc-feat-card__title">Meriradionumerot</h3>
-      <p class="bc-feat-card__desc">Hae alusten MMSI-numerot ja kutsutunnukset Traficomin rekisteristä.</p>
-      <span class="bc-feat-card__arrow">&#8594;</span>
+      <p class="bc-feat-card__desc">Hae alusten MMSI-numerot ja kutsutunnukset paikallisesta laivaluettelosta.</p>
+      <span class="bc-feat-card__arrow" aria-hidden="true">→</span>
     </a>
 
     <a routerLink="/alusrekisteri" class="bc-feat-card">
       <div class="bc-feat-card__icon"><mat-icon>directions_boat</mat-icon></div>
       <h3 class="bc-feat-card__title">Alusrekisteri</h3>
-      <p class="bc-feat-card__desc">Selaa ja hae suomalaisia rekisteröityjä aluksia teknisineen tietoineen.</p>
-      <span class="bc-feat-card__arrow">&#8594;</span>
+      <p class="bc-feat-card__desc">Selaa suomalaisten alusten rekisteri- ja teknisiä tietoja.</p>
+      <span class="bc-feat-card__arrow" aria-hidden="true">→</span>
     </a>
 
     <a routerLink="/signaaliliput" class="bc-feat-card">
       <div class="bc-feat-card__icon"><mat-icon>flag</mat-icon></div>
       <h3 class="bc-feat-card__title">Signaaliliput</h3>
       <p class="bc-feat-card__desc">Kansainväliset signaalilipustot ja niiden merkitykset.</p>
-      <span class="bc-feat-card__arrow">&#8594;</span>
+      <span class="bc-feat-card__arrow" aria-hidden="true">→</span>
     </a>
 
     <a routerLink="/majakat" class="bc-feat-card">
       <div class="bc-feat-card__icon"><mat-icon>lightbulb</mat-icon></div>
       <h3 class="bc-feat-card__title">Majakat</h3>
       <p class="bc-feat-card__desc">Suomen rannikkojen ja sisävesien majakkatiedot.</p>
-      <span class="bc-feat-card__arrow">&#8594;</span>
+      <span class="bc-feat-card__arrow" aria-hidden="true">→</span>
     </a>
 
     <a routerLink="/lokikirja" class="bc-feat-card">
       <div class="bc-feat-card__icon"><mat-icon>menu_book</mat-icon></div>
       <h3 class="bc-feat-card__title">Lokikirja</h3>
-      <p class="bc-feat-card__desc">Kirjaa reittisi ja matkasi digitaaliseen lokikirjaan.</p>
-      <span class="bc-feat-card__arrow">&#8594;</span>
+      <p class="bc-feat-card__desc">Tee muistiinpanoja ja säilytä omat merkintäsi paikallisesti.</p>
+      <span class="bc-feat-card__arrow" aria-hidden="true">→</span>
     </a>
-
   </div>
 
-  <p class="bc-source">Data: Traficom – päivitys kerran päivässä</p>
+  <p class="bc-source">Meriradiolista perustuu Traficomin aineistoon ja päivitetään erikseen paikalliseen tiedostoon.</p>
 </section>

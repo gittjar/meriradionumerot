@@ -1,91 +1,280 @@
-/* ===== Maritime Theme – Global Styles ===== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --navy-900: #0a1628;
-  --navy-700: #12284a;
-  --navy-500: #1a4a7a;
-  --navy-300: #2d7ab5;
-  --navy-100: #d6eaf8;
-  --gold:     #c9a84c;
-  --white:    #ffffff;
-  --gray-100: #f4f7fb;
-  --gray-300: #c8d8e8;
-  --text-muted: #6b8aad;
+  --navy-900: #102a43;
+  --navy-700: #173f5f;
+  --navy-500: #176b83;
+  --navy-300: #55a6b8;
+  --navy-100: #e7f2f5;
+  --gold: #e4b45c;
+  --white: #ffffff;
+  --gray-100: #f3f6f9;
+  --gray-300: #d9e2ea;
+  --text-muted: #63788a;
+  --text-main: #192d3d;
+  --surface: #ffffff;
+  --border: #dbe4eb;
+  --shadow-sm: 0 4px 14px rgba(16, 42, 67, 0.07);
+  --shadow-md: 0 14px 36px rgba(16, 42, 67, 0.13);
 }
 
-html, body {
-  height: 100%;
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
   scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  font-family: 'Inter', 'Helvetica Neue', sans-serif;
-  background-color: var(--gray-100);
+  background: var(--gray-100);
+  color: var(--text-main);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+iframe {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
   color: var(--navy-900);
+  font-family: inherit;
+  line-height: 1.2;
 }
 
-/* ── Snackbar ── */
-.green-snackbar {
-  background-color: var(--navy-500) !important;
-  color: var(--white) !important;
-  border-left: 4px solid var(--gold);
-}
-.green-snackbar button {
-  color: var(--gold) !important;
-  background: transparent !important;
+h1 {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
-/* ── Shared card style ── */
-.bc-card {
+a {
+  color: var(--navy-500);
+}
+
+a:hover {
+  color: var(--navy-700);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.65rem 1rem;
+  transform: translateY(-160%);
+  border-radius: 0.5rem;
   background: var(--white);
-  border: 1px solid var(--gray-300);
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(10, 22, 40, 0.08);
+  color: var(--navy-900);
+  box-shadow: var(--shadow-md);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.green-snackbar {
+  border-left: 4px solid var(--gold);
+  background: var(--navy-700) !important;
+  color: var(--white) !important;
+}
+
+.green-snackbar button {
+  background: transparent !important;
+  color: var(--gold) !important;
+}
+
+.bc-card {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
+
 .bc-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(10, 22, 40, 0.15);
+  box-shadow: var(--shadow-md);
 }
 
-/* ── Section headings ── */
 .bc-section-title {
+  margin-bottom: 1.2rem;
+  padding-left: 0.85rem;
+  border-left: 4px solid var(--gold);
+  color: var(--navy-700);
   font-size: 1.6rem;
   font-weight: 700;
-  color: var(--navy-700);
-  border-left: 4px solid var(--gold);
-  padding-left: 12px;
-  margin-bottom: 1.2rem;
 }
 
-/* ── Tables ── */
 .bc-table th {
-  background-color: var(--navy-700);
+  background: var(--navy-700);
   color: var(--white);
   font-weight: 600;
-  letter-spacing: 0.03em;
 }
+
 .bc-table tbody tr:hover {
-  background-color: var(--navy-100);
+  background: var(--navy-100);
 }
 
-/* ── Search input ── */
-.bc-search {
-  border: 2px solid var(--navy-300);
-  border-radius: 8px;
-  padding: 8px 14px;
-  font-size: 0.95rem;
+.bc-search,
+.searchTerm {
+  min-height: 46px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--white);
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 400;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bc-search:focus,
+.searchTerm:focus {
+  border-color: var(--navy-500);
   outline: none;
-  transition: border-color 0.2s;
-}
-.bc-search:focus {
-  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(23, 107, 131, 0.14);
 }
 
-/* ── Pagination ── */
-.paginationcolor ngx-pagination .current {
+.paginationcolor .ngx-pagination .current,
+.radio-pagination .ngx-pagination .current {
+  border-radius: 0.45rem;
   background: var(--navy-700) !important;
-  border-color: var(--navy-700) !important;
+}
+
+.paginationcolor .ngx-pagination a:hover,
+.radio-pagination .ngx-pagination a:hover {
+  border-radius: 0.45rem;
+  background: var(--navy-100);
+}
+
+app-alusrekisteri .infotable,
+app-alus-details .main,
+app-lokikirja .main,
+app-majakat .main,
+app-signalflags .main {
+  width: min(100% - 2rem, 1240px);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) 0;
+}
+
+app-alusrekisteri h3,
+app-majakat h3,
+app-meriradio-item h3 {
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+app-signalflags .main {
+  align-items: flex-start;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+app-signalflags .flags_alphas,
+app-signalflags .flags_numbers {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+app-signalflags .card,
+app-numberflags .card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+app-signalflags .signalflag,
+app-numberflags .numberflag {
+  display: grid;
+  min-height: 100%;
+  margin: 0;
+  place-items: center;
+  background: #f7f9fb;
+}
+
+app-signalflags .signalflag img,
+app-numberflags .numberflag img {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+}
+
+app-majakat .majakkakartta,
+app-majakat .majakkalista {
+  min-width: 0;
+}
+
+app-majakat iframe {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 40vw, 480px);
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+app-lokikirja .itemlist {
+  gap: 1rem;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+
+app-lokikirja .loki-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+app-lokikirja .loki-item > div {
+  padding: 0.65rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+  app-signalflags .main {
+    flex-direction: column;
+  }
+
+  app-signalflags .flags_alphas,
+  app-signalflags .flags_numbers {
+    width: 100%;
+  }
+
+  app-lokikirja .itemlist {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

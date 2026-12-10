@@ -1,155 +1,248 @@
-/* ===== Hero ===== */
 .bc-hero {
   position: relative;
-  width: 100%;
-  height: 75vh;
-  min-height: 420px;
-  background: url('../../assets/img/boatupside.jpeg') center center / cover no-repeat;
   display: flex;
+  min-height: 390px;
+  height: clamp(390px, 47vw, 570px);
   align-items: center;
-  justify-content: center;
   overflow: hidden;
+  background: url('../../assets/img/tanja-hero.jpg') center 48% / cover no-repeat;
+  isolation: isolate;
 }
 
 .bc-hero__overlay {
   position: absolute;
+  z-index: -1;
   inset: 0;
-  background: linear-gradient(
-    160deg,
-    rgba(10, 22, 40, 0.82) 0%,
-    rgba(18, 40, 74, 0.65) 60%,
-    rgba(26, 74, 122, 0.40) 100%
-  );
+  background: linear-gradient(90deg, rgba(7, 24, 39, 0.9), rgba(7, 24, 39, 0.68) 48%, rgba(7, 24, 39, 0.18));
 }
 
 .bc-hero__content {
-  position: relative;
-  text-align: center;
+  width: min(100% - 2rem, 1180px);
+  margin: 0 auto;
+  padding: 3rem 0;
   color: var(--white);
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
 }
 
-.bc-hero__anchor {
-  font-size: 3.5rem;
-  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+.bc-hero__eyebrow,
+.bc-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  color: #f0c46e;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bc-hero__eyebrow span {
+  width: 1.7rem;
+  height: 2px;
+  background: currentColor;
 }
 
 .bc-hero__title {
-  font-size: clamp(2.4rem, 6vw, 4rem);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+  max-width: 760px;
   margin: 0;
+  color: var(--white);
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
 }
 
 .bc-hero__subtitle {
-  font-size: clamp(0.95rem, 2vw, 1.2rem);
-  font-weight: 300;
-  color: var(--navy-100);
-  margin: 0;
-  letter-spacing: 0.03em;
+  max-width: 590px;
+  margin: 1.2rem 0 0;
+  color: #e2ebf1;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.65;
 }
 
 .bc-hero__cta {
-  margin-top: 1rem;
-  display: inline-block;
-  background-color: var(--gold);
+  display: inline-flex;
+  min-height: 48px;
+  margin-top: 1.8rem;
+  padding: 0.75rem 1.25rem;
+  align-items: center;
+  gap: 0.85rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.65rem;
+  background: var(--gold);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
   color: var(--navy-900);
+  font-size: 0.92rem;
   font-weight: 700;
-  font-size: 0.95rem;
-  padding: 0.7rem 2rem;
-  border-radius: 50px;
   text-decoration: none;
-  letter-spacing: 0.04em;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-  transition: background-color 0.2s, transform 0.15s;
-}
-.bc-hero__cta:hover {
-  background-color: #e0ba5a;
-  transform: translateY(-2px);
-  color: var(--navy-900);
-  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-/* ===== Feature cards ===== */
+.bc-hero__cta:hover {
+  transform: translateY(-2px);
+  background: #f0c875;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+  color: var(--navy-900);
+}
+
 .bc-features {
-  max-width: 1100px;
+  width: min(100% - 2rem, 1180px);
   margin: 0 auto;
-  padding: 3rem 1.5rem 2rem;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 3rem;
+}
+
+.bc-features__header {
+  max-width: 680px;
+  margin-bottom: 1.7rem;
+}
+
+.bc-features__header .bc-eyebrow {
+  margin-bottom: 0.45rem;
+  color: var(--navy-500);
+}
+
+.bc-features__header h2 {
+  margin: 0;
+  color: var(--navy-900);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.bc-features__header > p:last-child {
+  margin: 0.55rem 0 0;
+  color: var(--text-muted);
 }
 
 .bc-features__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1.2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .bc-feat-card {
-  background: var(--white);
-  border: 1px solid var(--gray-300);
-  border-top: 4px solid var(--navy-500);
-  border-radius: 12px;
-  padding: 1.6rem 1.2rem 1.2rem;
-  text-decoration: none;
-  color: var(--navy-900);
   display: flex;
+  min-height: 220px;
+  padding: 1.45rem;
   flex-direction: column;
-  gap: 0.5rem;
-  box-shadow: 0 2px 10px rgba(10, 22, 40, 0.07);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-top-color 0.18s;
+  align-items: flex-start;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-main);
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
+
 .bc-feat-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 28px rgba(10, 22, 40, 0.13);
-  border-top-color: var(--gold);
+  border-color: #b6cbd6;
+  box-shadow: var(--shadow-md);
+  color: var(--text-main);
   text-decoration: none;
-  color: var(--navy-900);
+}
+
+.bc-feat-card__icon {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-bottom: 1rem;
+  border-radius: 0.8rem;
+  background: var(--navy-100);
+  color: var(--navy-500);
+  place-items: center;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .bc-feat-card__icon mat-icon {
-  font-size: 2rem;
-  width: 2rem;
-  height: 2rem;
-  color: var(--navy-500);
-  transition: color 0.18s;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1.5rem;
 }
-.bc-feat-card:hover .bc-feat-card__icon mat-icon {
-  color: var(--gold);
+
+.bc-feat-card:hover .bc-feat-card__icon {
+  background: var(--navy-500);
+  color: var(--white);
 }
 
 .bc-feat-card__title {
-  font-size: 1rem;
-  font-weight: 700;
   margin: 0;
-  color: var(--navy-700);
+  color: var(--navy-900);
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
 .bc-feat-card__desc {
-  font-size: 0.82rem;
+  margin: 0.45rem 0 1.25rem;
   color: var(--text-muted);
-  margin: 0;
-  flex: 1;
-  line-height: 1.5;
+  font-size: 0.88rem;
+  line-height: 1.6;
 }
 
 .bc-feat-card__arrow {
-  font-size: 1.1rem;
-  color: var(--navy-300);
-  align-self: flex-end;
-  transition: transform 0.18s;
+  margin-top: auto;
+  color: var(--navy-500);
+  font-size: 1.2rem;
+  transition: transform 0.18s ease;
 }
+
 .bc-feat-card:hover .bc-feat-card__arrow {
   transform: translateX(4px);
-  color: var(--gold);
 }
 
 .bc-source {
-  text-align: center;
-  font-size: 0.78rem;
+  margin: 1.4rem 0 0;
   color: var(--text-muted);
-  margin-top: 2.5rem;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .bc-features__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .bc-hero {
+    min-height: 350px;
+    height: 46vh;
+    max-height: 430px;
+    background-position: 58% center;
+  }
+
+  .bc-hero__overlay {
+    background: linear-gradient(90deg, rgba(7, 24, 39, 0.88), rgba(7, 24, 39, 0.53));
+  }
+
+  .bc-hero__title {
+    font-size: clamp(2.1rem, 9vw, 3.2rem);
+  }
+
+  .bc-hero__subtitle {
+    max-width: 32rem;
+    margin-top: 0.85rem;
+  }
+
+  .bc-hero__cta {
+    margin-top: 1.25rem;
+  }
+
+  .bc-features__grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .bc-feat-card {
+    min-height: 0;
+    padding: 1.1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .bc-hero {
+    min-height: 330px;
+  }
 }

@@ -1,55 +1,62 @@
-<!--
-<ul class="list-group mt-3" *ngIf="listMeriradionumerot.length > 0">
-    <li class="list-group-item" *ngFor="let x of listMeriradionumerot">
+<section class="radio-page" aria-labelledby="radio-title">
+  <header class="radio-page__header">
+    <p class="radio-page__eyebrow">Traficomin aineisto</p>
+    <h1 id="radio-title">Meriradionumerot</h1>
+    <p class="radio-page__description">
+      Paikallinen laivaluettelo. Tiedot päivittyvät, kun paikallinen tiedosto päivitetään.
+    </p>
+  </header>
 
-        <div class="item">
-          <h5>ID: {{ x.ID }}</h5>
-          <span class="">Meriradion numero:[{{ x.MMSINumber }}] - Aluksen nimi: {{ x.ShipName}}</span>
-        </div>
-        <img
-          src="https://via.placeholder.com/50"
-          class="img-responsivealt="
-          alt="Image"
-        />  
-    </li>
-  </ul>
--->
-
-  <section class="infotable">
-    <h1>Meriradionumerot</h1>
-      <h3>Paikallinen kopio Traficomin laivaluettelosta. Tiedot päivittyvät, kun paikallinen tiedosto päivitetään.</h3>
-  
-  <!-- NOT IN USE
-      <p *ng="let ship of AlusLista">{{ship.ShipName}}</p>
-  -->
-  
-  
-      <input
-      type="text"
+  <div class="radio-search">
+    <label for="radio-search">Hae alusta</label>
+    <input
+      id="radio-search"
+      type="search"
       [(ngModel)]="term"
+      (ngModelChange)="currentPage = 1"
       class="searchTerm"
-      placeholder="Kirjoita hakusana.."
+      placeholder="Nimi, MMSI-numero tai tunnus"
+      autocomplete="off"
     />
-  
-      <table *ngFor="let id of [1]; let i = index;" class="table boats">
-  
-          <thead>
+    <span class="radio-search__count">{{ listMeriradionumerot.length | number }} tietuetta</span>
+  </div>
+
+  <div class="radio-table-card">
+    <div class="radio-table-scroll">
+      <table class="table radio-table">
+        <thead>
           <tr>
-            <!-- <th class="id-kapea">Aluksen ID</th> --> 
-              <th>Aluksen nimi ja meriradion nro</th>
-              <th>Aluksen tunnus</th>
-  
+            <th scope="col">Alus ja MMSI-numero</th>
+            <th scope="col">Aluksen tunnus</th>
           </tr>
-          </thead>
-          <tbody>
-          <tr>
-           <!--  <td><li *ngFor="let x of boatInfo.value | paginate: {itemsPerPage: 30, currentPage: p[i]}">{{ x.ID }}</li></td> --> 
-              <td><li *ngFor="let x of listMeriradionumerot | filter: term | paginate: {itemsPerPage: 30, currentPage: p[i]}">{{ x.ShipName }} [ {{ x.MMSINumber || 'MMSI puuttuu' }} ]</li></td>
-              <td><li *ngFor="let x of listMeriradionumerot | filter: term | paginate: {itemsPerPage: 30, currentPage: p[i]}">{{ x.ShipCallSign }}</li></td>
-  
+        </thead>
+        <tbody>
+          <tr *ngFor="let ship of listMeriradionumerot | filter: term | paginate: { itemsPerPage: 30, currentPage: currentPage }">
+            <td>
+              <span class="radio-table__ship">{{ ship.ShipName || 'Nimeämätön alus' }}</span>
+              <span class="radio-table__mmsi" [class.radio-table__mmsi--missing]="!ship.MMSINumber">
+                {{ ship.MMSINumber || 'Ei MMSI-numeroa' }}
+              </span>
+            </td>
+            <td><span class="radio-table__callsign">{{ ship.ShipCallSign || '—' }}</span></td>
           </tr>
-          </tbody>
-          <pagination-controls class="paginationcolor" (pageChange)="p[i] = $event"></pagination-controls> 
-  
-          </table>
-  </section>
+          <tr *ngIf="(listMeriradionumerot | filter: term).length === 0">
+            <td class="radio-table__empty" colspan="2">Haulla ei löytynyt aluksia.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="radio-table-card__pagination">
+      <pagination-controls
+        class="radio-pagination"
+        (pageChange)="currentPage = $event"
+        previousLabel="Edellinen"
+        nextLabel="Seuraava"
+        screenReaderPaginationLabel="Sivutus"
+        screenReaderPageLabel="Sivu"
+        screenReaderCurrentLabel="Nykyinen sivu"
+      ></pagination-controls>
+    </div>
+  </div>
+</section>

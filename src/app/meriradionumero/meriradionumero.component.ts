@@ -21,7 +21,9 @@ export class MeriradionumeroComponent implements OnInit {
   getAllMeriradioList() {
     this.hpservice.getMeriradioList().subscribe({
       next: (data: Meriradionumerot[]) => {
-        this.listMeriradionumerot = data;
+        this.listMeriradionumerot = [...data].sort(
+          (first, second) => Number(!first.MMSINumber) - Number(!second.MMSINumber)
+        );
         this._snackBar.open('Paikallinen laivaluettelo ladattu!', 'OK!', { duration: 3000, panelClass: ['green-snackbar'] });
       },
       error: (error: unknown) => {

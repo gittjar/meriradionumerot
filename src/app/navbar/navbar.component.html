@@ -1,42 +1,46 @@
 
-<nav class="bc-navbar navbar navbar-expand-lg">
-  <div class="container-fluid px-3">
-
+<nav class="bc-navbar navbar navbar-expand-lg" aria-label="Päänavigaatio">
+  <div class="bc-navbar__container container-fluid">
     <a class="bc-brand navbar-brand" routerLink="/mainpage">
-      <span class="bc-brand-icon">&#9875;</span>
-      Boatcaptain
+      <span class="bc-brand-icon" aria-hidden="true">&#9875;</span>
+      <span class="bc-brand__text">
+        <span class="bc-brand__name">Boatcaptain</span>
+        <span class="bc-brand__tagline">Vesillä kulkijan tietopalvelu</span>
+      </span>
     </a>
 
     <button class="navbar-toggler bc-toggler" type="button"
       (click)="toggleNavbar = !toggleNavbar"
-      aria-label="Toggle navigation">
+      [attr.aria-expanded]="!toggleNavbar"
+      aria-controls="primary-navigation"
+      aria-label="Avaa tai sulje navigaatio">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="collapse navbar-collapse" [ngbCollapse]="toggleNavbar">
+    <div id="primary-navigation" class="collapse navbar-collapse" [ngbCollapse]="toggleNavbar">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item">
-          <a class="nav-link bc-link" routerLink="/meriradio" routerLinkActive="bc-link--active">
+          <a class="nav-link bc-link" routerLink="/meriradio" routerLinkActive="bc-link--active" (click)="toggleNavbar = true">
             <mat-icon class="bc-nav-icon">radio</mat-icon> Meriradionumerot
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link bc-link" routerLink="/alusrekisteri" routerLinkActive="bc-link--active">
+          <a class="nav-link bc-link" routerLink="/alusrekisteri" routerLinkActive="bc-link--active" (click)="toggleNavbar = true">
             <mat-icon class="bc-nav-icon">directions_boat</mat-icon> Alusrekisteri
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link bc-link" routerLink="/signaaliliput" routerLinkActive="bc-link--active">
+          <a class="nav-link bc-link" routerLink="/signaaliliput" routerLinkActive="bc-link--active" (click)="toggleNavbar = true">
             <mat-icon class="bc-nav-icon">flag</mat-icon> Signaaliliput
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link bc-link" routerLink="/majakat" routerLinkActive="bc-link--active">
+          <a class="nav-link bc-link" routerLink="/majakat" routerLinkActive="bc-link--active" (click)="toggleNavbar = true">
             <mat-icon class="bc-nav-icon">lightbulb</mat-icon> Majakat
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link bc-link" routerLink="/lokikirja" routerLinkActive="bc-link--active">
+          <a class="nav-link bc-link" routerLink="/lokikirja" routerLinkActive="bc-link--active" (click)="toggleNavbar = true">
             <mat-icon class="bc-nav-icon">menu_book</mat-icon> Lokikirja
           </a>
         </li>
