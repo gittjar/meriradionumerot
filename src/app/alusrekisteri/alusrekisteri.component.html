@@ -102,12 +102,68 @@
       </div>
     </div>
 
+    <div class="registry-control-group">
+      <span class="registry-control-label">Pikakatsaukset · rakennusvuosi</span>
+      <div class="registry-chips" role="group" aria-label="Rajaa tai järjestä rakennusvuoden mukaan">
+        <button
+          type="button"
+          class="registry-chip"
+          [class.registry-chip--active]="constructionDecade === 1950"
+          [attr.aria-pressed]="constructionDecade === 1950"
+          (click)="setConstructionDecade(constructionDecade === 1950 ? null : 1950)"
+        >Rakennettu 1950-luvulla</button>
+        <button
+          type="button"
+          class="registry-chip"
+          [class.registry-chip--active]="sortMode === 'year-asc'"
+          [attr.aria-pressed]="sortMode === 'year-asc'"
+          (click)="setSortMode('year-asc')"
+        >10 vanhinta</button>
+        <button
+          type="button"
+          class="registry-chip"
+          [class.registry-chip--active]="sortMode === 'year-desc'"
+          [attr.aria-pressed]="sortMode === 'year-desc'"
+          (click)="setSortMode('year-desc')"
+        >10 uusinta</button>
+      </div>
+    </div>
+
     <button
       *ngIf="hasActiveFilters"
       type="button"
       class="registry-reset"
       (click)="resetFilters()"
     >Tyhjennä rajaukset</button>
+  </section>
+
+  <section class="registry-top-places" aria-labelledby="top-places-title">
+    <header class="registry-top-places__header">
+      <div>
+        <p class="registry-eyebrow">Alusten valmistuspaikat</p>
+        <h2 id="top-places-title">Suosituimmat rakennuspaikat</h2>
+      </div>
+      <span>Top 10 aineiston mukaan</span>
+    </header>
+    <div class="registry-top-places__grid">
+      <button
+        *ngFor="let place of topShipyards; let i = index"
+        type="button"
+        class="registry-place"
+        [class.registry-place--active]="selectedShipyard === place.name"
+        [attr.aria-pressed]="selectedShipyard === place.name"
+        (click)="setShipyardFilter(place.name)"
+      >
+        <span class="registry-place__rank">{{ i + 1 }}</span>
+        <span class="registry-place__content">
+          <span class="registry-place__name">{{ place.name }}</span>
+          <span class="registry-place__bar" aria-hidden="true">
+            <span [style.width.%]="place.percent"></span>
+          </span>
+        </span>
+        <span class="registry-place__count">{{ place.count }}</span>
+      </button>
+    </div>
   </section>
 
   <section class="registry-results" aria-label="Alusrekisterin hakutulokset">

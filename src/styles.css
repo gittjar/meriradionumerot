@@ -255,6 +255,114 @@ app-lokikirja .loki-item > div {
   overflow-wrap: anywhere;
 }
 
+app-alusrekisteri .registry-top-places {
+  margin-bottom: 1.25rem;
+  padding: 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+app-alusrekisteri .registry-top-places__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+app-alusrekisteri .registry-top-places__header .registry-eyebrow {
+  margin-bottom: 0.25rem;
+}
+
+app-alusrekisteri .registry-top-places__header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+app-alusrekisteri .registry-top-places__header > span {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+app-alusrekisteri .registry-top-places__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 0.5rem;
+}
+
+app-alusrekisteri .registry-place {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: #f8fafc;
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: left;
+}
+
+app-alusrekisteri .registry-place:hover,
+app-alusrekisteri .registry-place--active {
+  border-color: var(--navy-500);
+  background: var(--navy-100);
+}
+
+app-alusrekisteri .registry-place__rank {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--navy-700);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+app-alusrekisteri .registry-place__content {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+}
+
+app-alusrekisteri .registry-place__name {
+  overflow: hidden;
+  font-size: 0.87rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+app-alusrekisteri .registry-place__bar,
+app-alusrekisteri .registry-place__bar > span {
+  display: block;
+  height: 5px;
+  border-radius: 9px;
+}
+
+app-alusrekisteri .registry-place__bar {
+  overflow: hidden;
+  background: var(--gray-300);
+}
+
+app-alusrekisteri .registry-place__bar > span {
+  background: var(--navy-500);
+}
+
+app-alusrekisteri .registry-place__count {
+  color: var(--navy-700);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
 @media (max-width: 767.98px) {
   app-signalflags .main {
     flex-direction: column;
