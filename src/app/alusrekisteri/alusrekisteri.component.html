@@ -28,30 +28,15 @@
     </div>
 
     <div class="registry-control-group">
-      <span class="registry-control-label">Järjestä</span>
-      <div class="registry-chips" role="group" aria-label="Järjestä alukset">
-        <button
-          type="button"
-          class="registry-chip"
-          [class.registry-chip--active]="sortMode === 'name'"
-          [attr.aria-pressed]="sortMode === 'name'"
-          (click)="setSortMode('name')"
-        >Nimi A–Ö</button>
-        <button
-          type="button"
-          class="registry-chip"
-          [class.registry-chip--active]="sortMode === 'length-desc'"
-          [attr.aria-pressed]="sortMode === 'length-desc'"
-          (click)="setSortMode('length-desc')"
-        >Pisin ensin</button>
-        <button
-          type="button"
-          class="registry-chip"
-          [class.registry-chip--active]="sortMode === 'length-asc'"
-          [attr.aria-pressed]="sortMode === 'length-asc'"
-          (click)="setSortMode('length-asc')"
-        >Lyhin ensin</button>
-      </div>
+      <label for="registry-sort" class="registry-control-label">Järjestä tulokset</label>
+      <select
+        id="registry-sort"
+        class="searchTerm"
+        [(ngModel)]="sortMode"
+        (ngModelChange)="onSortModeChange()"
+      >
+        <option *ngFor="let option of sortOptions" [ngValue]="option.value">{{ option.label }}</option>
+      </select>
     </div>
 
     <div class="registry-control-group">
@@ -103,15 +88,49 @@
     </div>
 
     <div class="registry-control-group">
+      <span class="registry-control-label">Rajaa ominaisuuksilla</span>
+      <details class="registry-measure-select">
+        <summary>
+          <span>Mitat ja vetoisuus</span>
+          <span class="registry-measure-select__selection">{{ measureSelectionLabel }}</span>
+        </summary>
+        <div class="registry-measure-select__options">
+          <fieldset *ngFor="let group of measureGroups" class="registry-measure-select__group">
+            <legend>{{ group.label }}</legend>
+            <label *ngFor="let bucket of group.buckets">
+              <input
+                type="checkbox"
+                [checked]="selectedMeasureBuckets.includes(bucket.id)"
+                (change)="toggleMeasureBucket(bucket.id, $event)"
+              />
+              <span>{{ bucket.label }}</span>
+              <span class="registry-measure-select__count">{{ bucket.count }}</span>
+            </label>
+          </fieldset>
+        </div>
+      </details>
+    </div>
+
+    <div class="registry-control-group">
       <span class="registry-control-label">Pikakatsaukset · rakennusvuosi</span>
-      <div class="registry-chips" role="group" aria-label="Rajaa tai järjestä rakennusvuoden mukaan">
-        <button
-          type="button"
-          class="registry-chip"
-          [class.registry-chip--active]="constructionDecade === 1950"
-          [attr.aria-pressed]="constructionDecade === 1950"
-          (click)="setConstructionDecade(constructionDecade === 1950 ? null : 1950)"
-        >Rakennettu 1950-luvulla</button>
+      <details class="registry-decade-select">
+        <summary>
+          <span>Valitse vuosikymmenet</span>
+          <span class="registry-decade-select__selection">{{ decadeSelectionLabel }}</span>
+        </summary>
+        <div class="registry-decade-select__options" role="group" aria-label="Rakennusvuosikymmenet">
+          <label *ngFor="let decade of availableDecades">
+            <input
+              type="checkbox"
+              [checked]="selectedDecades.includes(decade.startYear)"
+              (change)="toggleDecade(decade.startYear, $event)"
+            />
+            <span>{{ decade.startYear }}-luku</span>
+            <span class="registry-decade-select__count">{{ decade.count }}</span>
+          </label>
+        </div>
+      </details>
+      <div class="registry-chips" role="group" aria-label="Järjestä rakennusvuoden mukaan">
         <button
           type="button"
           class="registry-chip"
@@ -198,6 +217,22 @@
             <div>
               <dt>Rakennuspaikka</dt>
               <dd>{{ alus.Rakennuspaikka || '—' }}</dd>
+            </div>
+            <div>
+              <dt>Leveys</dt>
+              <dd>{{ alus.Leveys !== null ? (alus.Leveys + ' m') : '—' }}</dd>
+            </div>
+            <div>
+              <dt>Mallisyväys</dt>
+              <dd>{{ alus.Mallisyvays !== null ? (alus.Mallisyvays + ' m') : '—' }}</dd>
+            </div>
+            <div>
+              <dt>Bruttovetoisuus</dt>
+              <dd>{{ alus.Bruttovetoisuus !== null ? alus.Bruttovetoisuus : '—' }}</dd>
+            </div>
+            <div>
+              <dt>Nettovetoisuus</dt>
+              <dd>{{ alus.Nettovetoisuus !== null ? alus.Nettovetoisuus : '—' }}</dd>
             </div>
           </dl>
 

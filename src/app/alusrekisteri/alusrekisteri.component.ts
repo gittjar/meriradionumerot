@@ -4,8 +4,45 @@ import { AlusService } from '../alus.service';
 import { OdataAlus } from '../models/odata.alus.model';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
-type AlusSortMode = 'name' | 'length-desc' | 'length-asc' | 'year-asc' | 'year-desc';
+type AlusSortMode =
+  | 'name'
+  | 'length-desc'
+  | 'length-asc'
+  | 'width-desc'
+  | 'width-asc'
+  | 'draft-desc'
+  | 'draft-asc'
+  | 'gross-desc'
+  | 'gross-asc'
+  | 'net-desc'
+  | 'net-asc'
+  | 'year-asc'
+  | 'year-desc';
 type AlusLengthFilter = 'all' | 'long' | 'short';
+type MeasureField = 'Leveys' | 'Mallisyvays' | 'Bruttovetoisuus';
+
+interface MeasureBucketDefinition {
+  id: string;
+  label: string;
+  lowerExclusive: number | null;
+  upperInclusive: number | null;
+}
+
+interface MeasureBucket extends MeasureBucketDefinition {
+  count: number;
+}
+
+interface MeasureGroupDefinition {
+  field: MeasureField;
+  label: string;
+  buckets: MeasureBucketDefinition[];
+}
+
+interface MeasureGroup {
+  field: MeasureField;
+  label: string;
+  buckets: MeasureBucket[];
+}
 
 interface TopShipyard {
   name: string;
@@ -33,9 +70,59 @@ export class AlusrekisteriComponent implements OnInit {
   lengthFilter: AlusLengthFilter = 'all';
   selectedDecades: number[] = [];
   availableDecades: BuildDecade[] = [];
+  selectedMeasureBuckets: string[] = [];
+  measureGroups: MeasureGroup[] = [];
   topShipyards: TopShipyard[] = [];
   readonly quickPorts = ['Hamina', 'Helsinki', 'Oulu', 'Porvoo', 'Turku'];
   readonly itemsPerPage = 24;
+  readonly sortOptions: Array<{ value: AlusSortMode; label: string }> = [
+    { value: 'name', label: 'Nimi A–Ö' },
+    { value: 'length-desc', label: 'Pituus: suurin ensin' },
+    { value: 'length-asc', label: 'Pituus: pienin ensin' },
+    { value: 'width-desc', label: 'Leveys: suurin ensin' },
+    { value: 'width-asc', label: 'Leveys: pienin ensin' },
+    { value: 'draft-desc', label: 'Syväys: suurin ensin' },
+    { value: 'draft-asc', label: 'Syväys: pienin ensin' },
+    { value: 'gross-desc', label: 'Bruttovetoisuus: suurin ensin' },
+    { value: 'gross-asc', label: 'Bruttovetoisuus: pienin ensin' },
+    { value: 'net-desc', label: 'Nettovetoisuus: suurin ensin' },
+    { value: 'net-asc', label: 'Nettovetoisuus: pienin ensin' },
+    { value: 'year-asc', label: 'Rakennusvuosi: 10 vanhinta' },
+    { value: 'year-desc', label: 'Rakennusvuosi: 10 uusinta' }
+  ];
+  private readonly measureGroupDefinitions: MeasureGroupDefinition[] = [
+    {
+      field: 'Leveys',
+      label: 'Leveys (m)',
+      buckets: [
+        { id: 'beam-up-to-4', label: 'Enintään 4 m', lowerExclusive: null, upperInclusive: 4 },
+        { id: 'beam-4-to-8', label: 'Yli 4–8 m', lowerExclusive: 4, upperInclusive: 8 },
+        { id: 'beam-8-to-12', label: 'Yli 8–12 m', lowerExclusive: 8, upperInclusive: 12 },
+        { id: 'beam-over-12', label: 'Yli 12 m', lowerExclusive: 12, upperInclusive: null }
+      ]
+    },
+    {
+      field: 'Mallisyvays',
+      label: 'Mallisyväys (m)',
+      buckets: [
+        { id: 'draft-up-to-1', label: 'Enintään 1 m', lowerExclusive: null, upperInclusive: 1 },
+        { id: 'draft-1-to-2', label: 'Yli 1–2 m', lowerExclusive: 1, upperInclusive: 2 },
+        { id: 'draft-2-to-4', label: 'Yli 2–4 m', lowerExclusive: 2, upperInclusive: 4 },
+        { id: 'draft-over-4', label: 'Yli 4 m', lowerExclusive: 4, upperInclusive: null }
+      ]
+    },
+    {
+      field: 'Bruttovetoisuus',
+      label: 'Bruttovetoisuus',
+      buckets: [
+        { id: 'gross-up-to-100', label: 'Enintään 100', lowerExclusive: null, upperInclusive: 100 },
+        { id: 'gross-100-to-500', label: 'Yli 100–500', lowerExclusive: 100, upperInclusive: 500 },
+        { id: 'gross-500-to-1000', label: 'Yli 500–1 000', lowerExclusive: 500, upperInclusive: 1000 },
+        { id: 'gross-1000-to-5000', label: 'Yli 1 000–5 000', lowerExclusive: 1000, upperInclusive: 5000 },
+        { id: 'gross-over-5000', label: 'Yli 5 000', lowerExclusive: 5000, upperInclusive: null }
+      ]
+    }
+  ];
   page = 1;
   isLoading = true;
   loadError = false;
@@ -53,6 +140,7 @@ export class AlusrekisteriComponent implements OnInit {
         if (data && Array.isArray(data.value)) {
           this.alusList = this.removeDuplicates(data.value);
           this.updateAvailableDecades();
+          this.updateMeasureGroups();
           this.updateTopShipyards();
           this.updateFilteredAlus();
           this._snackBar.open('Alusrekisteri ladattu paikallisesta aineistosta.', 'OK!', { duration: 3000, panelClass: ['green-snackbar'] });
@@ -96,6 +184,7 @@ export class AlusrekisteriComponent implements OnInit {
       || this.selectedShipyard !== null
       || this.lengthFilter !== 'all'
       || this.selectedDecades.length > 0
+      || this.selectedMeasureBuckets.length > 0
       || this.sortMode !== 'name';
   }
 
@@ -109,6 +198,12 @@ export class AlusrekisteriComponent implements OnInit {
     return `${this.selectedDecades.length} vuosikymmentä valittuna`;
   }
 
+  get measureSelectionLabel(): string {
+    return this.selectedMeasureBuckets.length === 0
+      ? 'Kaikki luokat'
+      : `${this.selectedMeasureBuckets.length} luokkaa valittuna`;
+  }
+
   onSearchChange(term: string): void {
     this.term = term;
     this.refreshResults();
@@ -116,6 +211,10 @@ export class AlusrekisteriComponent implements OnInit {
 
   setSortMode(sortMode: AlusSortMode): void {
     this.sortMode = sortMode;
+    this.refreshResults();
+  }
+
+  onSortModeChange(): void {
     this.refreshResults();
   }
 
@@ -142,12 +241,21 @@ export class AlusrekisteriComponent implements OnInit {
     this.refreshResults();
   }
 
+  toggleMeasureBucket(bucketId: string, event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    this.selectedMeasureBuckets = checked
+      ? [...this.selectedMeasureBuckets, bucketId]
+      : this.selectedMeasureBuckets.filter(selected => selected !== bucketId);
+    this.refreshResults();
+  }
+
   resetFilters(): void {
     this.term = '';
     this.selectedPort = null;
     this.selectedShipyard = null;
     this.lengthFilter = 'all';
     this.selectedDecades = [];
+    this.selectedMeasureBuckets = [];
     this.sortMode = 'name';
     this.refreshResults();
   }
@@ -180,8 +288,16 @@ export class AlusrekisteriComponent implements OnInit {
           || (buildYear !== null
             && decade !== null
             && this.selectedDecades.includes(decade));
+        const matchesMeasures = this.measureGroups.every(group => {
+          const selectedBuckets = group.buckets.filter(bucket =>
+            this.selectedMeasureBuckets.includes(bucket.id)
+          );
+          return selectedBuckets.length === 0
+            || selectedBuckets.some(bucket => this.matchesMeasureRange(alus[group.field], bucket));
+        });
 
-        return matchesSearch && matchesPort && matchesShipyard && matchesLength && matchesDecade;
+        return matchesSearch && matchesPort && matchesShipyard && matchesLength
+          && matchesDecade && matchesMeasures;
       })
       .sort((first, second) => this.compareAlus(first, second));
 
@@ -209,15 +325,45 @@ export class AlusrekisteriComponent implements OnInit {
       return (this.sortMode === 'year-desc' ? -dateOrder : dateOrder) || nameOrder;
     }
 
-    if (first.Pituus === null) {
-      return second.Pituus === null ? nameOrder : 1;
+    const firstValue = this.getSortValue(first);
+    const secondValue = this.getSortValue(second);
+    if (firstValue === null) {
+      return secondValue === null ? nameOrder : 1;
     }
-    if (second.Pituus === null) {
+    if (secondValue === null) {
       return -1;
     }
 
-    const lengthOrder = first.Pituus - second.Pituus;
-    return (this.sortMode === 'length-desc' ? -lengthOrder : lengthOrder) || nameOrder;
+    const valueOrder = firstValue - secondValue;
+    return (this.sortMode.endsWith('-desc') ? -valueOrder : valueOrder) || nameOrder;
+  }
+
+  private getSortValue(alus: Alus): number | null {
+    switch (this.sortMode) {
+      case 'length-asc':
+      case 'length-desc':
+        return alus.Pituus;
+      case 'width-asc':
+      case 'width-desc':
+        return alus.Leveys;
+      case 'draft-asc':
+      case 'draft-desc':
+        return alus.Mallisyvays;
+      case 'gross-asc':
+      case 'gross-desc':
+        return alus.Bruttovetoisuus;
+      case 'net-asc':
+      case 'net-desc':
+        return alus.Nettovetoisuus;
+      default:
+        return null;
+    }
+  }
+
+  private matchesMeasureRange(value: number | null, bucket: MeasureBucketDefinition): boolean {
+    return value !== null
+      && (bucket.lowerExclusive === null || value > bucket.lowerExclusive)
+      && (bucket.upperInclusive === null || value <= bucket.upperInclusive);
   }
 
   private getBuildYear(value: string | null): number | null {
@@ -269,5 +415,16 @@ export class AlusrekisteriComponent implements OnInit {
 
     this.availableDecades = Array.from(counts, ([startYear, count]) => ({ startYear, count }))
       .sort((first, second) => first.startYear - second.startYear);
+  }
+
+  private updateMeasureGroups(): void {
+    this.measureGroups = this.measureGroupDefinitions.map(group => ({
+      field: group.field,
+      label: group.label,
+      buckets: group.buckets.map(bucket => ({
+        ...bucket,
+        count: this.alusList.filter(alus => this.matchesMeasureRange(alus[group.field], bucket)).length
+      }))
+    }));
   }
 }
