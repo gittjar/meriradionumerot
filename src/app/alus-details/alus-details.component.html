@@ -1,50 +1,109 @@
+<section class="vessel-detail-page">
+  <a routerLink="/alusrekisteri" class="detail-back">
+    <mat-icon aria-hidden="true">arrow_back</mat-icon>
+    Takaisin alusrekisteriin
+  </a>
 
-<section class="main">
-    <h1>{{pageTitle}}</h1>
-    <p>Datan tuottaa Traficom, päivitys kerran päivässä.</p>
+  <header class="detail-header">
+    <p class="detail-eyebrow">Traficomin alusrekisteri · ID {{ alusdetails?.ID }}</p>
+    <h1>{{ alusdetails?.nimi || pageTitle }}</h1>
+    <p class="detail-location">{{ alusdetails?.aluksen_satamapaikka || 'Satamapaikka ei tiedossa' }}</p>
+  </header>
 
-    <p *ngIf="alusdetails"></p>
+  <nav class="detail-navigation" aria-label="Alusrekisterin selaus">
+    <button type="button" class="detail-button" (click)="goPrevious()" [disabled]="currentId <= 1">
+      <mat-icon aria-hidden="true">chevron_left</mat-icon>
+      Edellinen alus
+    </button>
+    <button type="button" class="detail-button detail-button--primary" (click)="goBack()">
+      Takaisin listaan
+    </button>
+    <button type="button" class="detail-button" (click)="goNext()">
+      Seuraava alus
+      <mat-icon aria-hidden="true">chevron_right</mat-icon>
+    </button>
+  </nav>
 
-    <div class="btn-group" role="group" aria-label="Third group">
-        <button type="button" class="btn btn-secondary" (click)="goPrevious()"><mat-icon aria-hidden="false" fontIcon="keyboard_arrow_left"></mat-icon></button>
-        <button class="btn btn-secondary"
-        (click)='goBack()'>
-        Takaisin alusrekisteriin
-        </button>
-        <button type="button" class="btn btn-secondary" (click)="goNext()"><mat-icon aria-hidden="false" fontIcon="keyboard_arrow_right"></mat-icon></button>
-      </div>
+  <p *ngIf="isLoading" class="detail-message" role="status">Ladataan aluksen tietoja…</p>
+  <p *ngIf="loadError" class="detail-message detail-message--error" role="alert">
+    Aluksen tietoja ei löytynyt paikallisesta rekisteristä.
+  </p>
 
-    
-    <div class="card">
-        <div class="card-header">
-            <p class="card-text"><small class="text-body-secondary">Aluksen ID: {{alusdetails?.ID}}</small></p>
-
-            <h1>{{alusdetails?.nimi}}</h1>
-          </div>
-        <ul class="list-group list-group-flush">
-          <li class="list-group-item">Tilakoodi: {{alusdetails?.Tilakoodi}}</li>
-          <li class="list-group-item">Ensirekisteröintipäivä: {{alusdetails?.Ensirekisterointipvm}}</li>
-          <li class="list-group-item">Rakennuspaikka: {{alusdetails?.Rakennuspaikka}}</li>
-          
-          <li class="list-group-item">Rakennusvuosi: {{ formatDate(alusdetails?.Rakennusvuosi) }}</li>
-          <li class="list-group-item">Aluksen satamapaikka: {{alusdetails?.aluksen_satamapaikka}}</li>
-          <li class="list-group-item">Kantavuus: {{alusdetails?.Kantavuus}} t</li>
-          <li class="list-group-item">Jääluokkakoodi: {{alusdetails?.JaaluokkaKoodi}}</li>
-          <li class="list-group-item">Nettovetoisuus: {{alusdetails?.Nettovetoisuus}} t</li>
-          <li class="list-group-item">Bruttovetoisuus: {{alusdetails?.Bruttovetoisuus}} t</li>
-          <li class="list-group-item">Pituus: {{alusdetails?.Pituus}} m</li>
-          <li class="list-group-item">Mallisyväys: {{alusdetails?.Mallisyvays}} m</li>
-          <li class="list-group-item">Mallikorkeus: {{alusdetails?.Mallikorkeus}} m</li>
-          <li class="list-group-item">Leveys: {{alusdetails?.Leveys}} m</li>
-
-
-
-        </ul>
-        <div class="card-body">
-            <p class="card-text"><small class="text-body-secondary">Alus id: {{alusdetails?.alus_id}}</small></p>
+  <article *ngIf="alusdetails as alus" class="detail-card">
+    <section class="detail-section">
+      <h2>Perustiedot</h2>
+      <dl class="detail-grid">
+        <div>
+          <dt>Rekisteritunnus</dt>
+          <dd>{{ alus.alus_id }}</dd>
         </div>
-      </div>
+        <div>
+          <dt>Tilakoodi</dt>
+          <dd>{{ alus.Tilakoodi || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Alustyyppi</dt>
+          <dd>{{ alus.alustyyppi }}</dd>
+        </div>
+        <div>
+          <dt>Ensirekisteröinti</dt>
+          <dd>{{ alus.Ensirekisterointipvm ? (alus.Ensirekisterointipvm | date:'d.M.yyyy') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>Rakennusvuosi</dt>
+          <dd>{{ formatDate(alus.Rakennusvuosi) || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Rakennuspaikka</dt>
+          <dd>{{ alus.Rakennuspaikka || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Satamapaikka</dt>
+          <dd>{{ alus.aluksen_satamapaikka || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Jääluokka</dt>
+          <dd>{{ alus.JaaluokkaKoodi || '—' }}</dd>
+        </div>
+      </dl>
+    </section>
 
-
-
+    <section class="detail-section">
+      <h2>Mitat ja vetoisuus</h2>
+      <dl class="detail-grid">
+        <div>
+          <dt>Pituus</dt>
+          <dd>{{ alus.Pituus !== null ? (alus.Pituus + ' m') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>Suurin pituus</dt>
+          <dd>{{ alus.Suurinpituus !== null ? (alus.Suurinpituus + ' m') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>Leveys</dt>
+          <dd>{{ alus.Leveys !== null ? (alus.Leveys + ' m') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>Mallisyväys</dt>
+          <dd>{{ alus.Mallisyvays !== null ? (alus.Mallisyvays + ' m') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>Mallikorkeus</dt>
+          <dd>{{ alus.Mallikorkeus !== null ? (alus.Mallikorkeus + ' m') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>Kantavuus</dt>
+          <dd>{{ alus.Kantavuus !== null ? (alus.Kantavuus + ' t') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>Nettovetoisuus</dt>
+          <dd>{{ alus.Nettovetoisuus !== null ? (alus.Nettovetoisuus + ' t') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>Bruttovetoisuus</dt>
+          <dd>{{ alus.Bruttovetoisuus !== null ? (alus.Bruttovetoisuus + ' t') : '—' }}</dd>
+        </div>
+      </dl>
+    </section>
+  </article>
 </section>

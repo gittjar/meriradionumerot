@@ -137,7 +137,7 @@
             </div>
             <div>
               <dt>Rakennusvuosi</dt>
-              <dd>{{ alus.Rakennusvuosi || '—' }}</dd>
+              <dd>{{ alus.Rakennusvuosi ? (alus.Rakennusvuosi | date:'yyyy') : '—' }}</dd>
             </div>
             <div>
               <dt>Rakennuspaikka</dt>

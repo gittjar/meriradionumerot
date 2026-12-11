@@ -94,23 +94,11 @@
   cursor: pointer;
   font-size: 0.84rem;
   font-weight: 600;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.registry-chip:hover {
-  border-color: var(--navy-300);
-  background: var(--navy-100);
 }
 
 .registry-chip--active {
   border-color: var(--navy-700);
   background: var(--navy-700);
-  color: var(--white);
-}
-
-.registry-chip--active:hover {
-  border-color: var(--navy-900);
-  background: var(--navy-900);
   color: var(--white);
 }
 
@@ -156,7 +144,6 @@
   padding: 1rem 1.2rem;
   color: inherit;
   text-decoration: none;
-  transition: background-color 0.15s ease;
 }
 
 .registry-vessel:hover {
@@ -216,12 +203,6 @@
   font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
-}
-
-.registry-vessel__action mat-icon {
-  width: 18px;
-  height: 18px;
-  font-size: 18px;
 }
 
 .registry-message {
@@ -300,10 +281,6 @@
     grid-column: auto;
     grid-row: auto;
     justify-self: start;
-  }
-
-  .registry-pagination {
-    padding: 0.5rem 0.2rem;
   }
 
   .paginationcolor ::ng-deep .ngx-pagination a,

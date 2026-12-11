@@ -17,6 +17,8 @@ export class AlusDetailsComponent implements OnInit {
   alusdetails: any;
   pageTitle = 'Aluksen lisätiedot';
   currentIndex: number = 0; // initialize it to 0
+  isLoading = true;
+  loadError = false;
 
   constructor(
     private router: Router,
@@ -28,21 +30,32 @@ export class AlusDetailsComponent implements OnInit {
 
   ngOnInit() {
     const id = Number(this.activatedreitti.snapshot.paramMap.get('id'));
-    if (id) {
+    if (id > 0) {
       this.getAlusDetails(id);
+    } else {
+      this.isLoading = false;
+      this.loadError = true;
+      console.error('Aluksen ID puuttuu tai on virheellinen reitissä.');
     }
   }
 
   getAlusDetails(ID: number): void {
-    this.alusService.getAlusDetails(ID).subscribe(
-      (data: Alus) => {
+    this.isLoading = true;
+    this.loadError = false;
+    this.alusdetails = undefined;
+    this.alus = undefined;
+    this.alusService.getAlusDetails(ID).subscribe({
+      next: (data: Alus) => {
+        this.isLoading = false;
         this.alusdetails = data;
         this.alus = data;
       },
-      (error: any) => {
+      error: (error: unknown) => {
+        this.isLoading = false;
+        this.loadError = true;
         console.error('Aluksen tietojen haku paikallisesta rekisteristä epäonnistui.', error);
       }
-    );
+    });
   }
 
   // +1 
@@ -73,7 +86,11 @@ export class AlusDetailsComponent implements OnInit {
   }
 
   // Method to format date
-  formatDate(date: string): string | null {
+  get currentId(): number {
+    return Number(this.activatedreitti.snapshot.paramMap.get('id')) || 0;
+  }
+
+  formatDate(date: string | null): string | null {
     return this.datePipe.transform(date, 'yyyy');
   }
 }
